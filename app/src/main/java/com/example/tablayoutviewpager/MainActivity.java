@@ -1,40 +1,37 @@
 package com.example.tablayoutviewpager;
 
-import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.viewpager2.widget.ViewPager2;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
-import com.example.tablayoutviewpager.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
-    private ActivityMainBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        binding = ActivityMainBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
+        setContentView(R.layout.activity_main);
 
-        // Khởi tạo Adapter
+        TabLayout tabLayout = findViewById(R.id.tab_layout);
+        ViewPager2 viewPager = findViewById(R.id.view_pager);
+
         ViewPagerAdapter viewPagerAdapter = new ViewPagerAdapter(this);
-        binding.viewPager.setAdapter(viewPagerAdapter);
+        viewPager.setAdapter(viewPagerAdapter);
 
-        // Kết nối TabLayout với ViewPager2
-        new TabLayoutMediator(binding.tabLayout, binding.viewPager,
-                (tab, position) -> {
-                    // Set tiêu đề cho từng tab
-                    switch (position) {
-                        case 0:
-                            tab.setText("Linear");
-                            break;
-                        case 1:
-                            tab.setText("Grid");
-                            break;
-                        case 2:
-                            tab.setText("Staggered");
-                            break;
-                    }
-                }
-        ).attach();
+        // Kết nối TabLayout với ViewPager2 và đặt tiêu đề cho các tab
+        new TabLayoutMediator(tabLayout, viewPager, (tab, position) -> {
+            switch (position) {
+                case 0:
+                    tab.setText("LIST");
+                    break;
+                case 1:
+                    tab.setText("GRID");
+                    break;
+                case 2:
+                    tab.setText("STAGGERED");
+                    break;
+            }
+        }).attach();
     }
 }

@@ -16,18 +16,19 @@ public class ViewPagerAdapter extends FragmentStateAdapter {
     public Fragment createFragment(int position) {
         switch (position) {
             case 0:
-                return new LinearFragment();
+                return new ListFragment();
             case 1:
                 return new GridFragment();
             case 2:
                 return new StaggeredFragment();
             default:
-                throw new IllegalStateException("Invalid position");
+                return new ListFragment();
         }
     }
 
     @Override
     public int getItemCount() {
-        return 3; // 3 tab
+        // Chúng ta có 3 tab
+        return 3;
     }
 }
